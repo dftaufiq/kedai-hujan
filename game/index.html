@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEDAI HUJAN — Serve the soup that tastes like home</title>
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<div id="stage" data-stage="cold">
+  <img id="scene-bg" src="assets/scene-bg.png" alt="A rainy evening food stall: Nara behind her wooden cart, Darman seated with an empty bowl">
+
+  <!-- warm light wash that grows as the stove is lit -->
+  <div id="warmth" aria-hidden="true"></div>
+  <div id="rain" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <div class="title-block">
+      <h1>KEDAI HUJAN</h1>
+      <p class="tagline">Serve the soup that tastes like home.</p>
+    </div>
+    <div class="top-mid">
+      <span id="rain-clock" class="pill">RAIN &middot; 19:42 &mdash; won't stop till dawn</span>
+      <span id="recipe-progress" class="pill">RECIPE 0 / 4</span>
+    </div>
+    <button id="sound-toggle" class="pill pill-btn" type="button" aria-pressed="false">SOUND OFF</button>
+  </header>
+
+  <div id="name-nara" class="name-tag">NARA &mdash; the keeper</div>
+  <div id="name-darman" class="name-tag">DARMAN &mdash; the sailor</div>
+
+  <!-- state overlays drawn over the painted scene -->
+  <div id="flame" aria-hidden="true"><span class="flame-tongue"></span><span class="flame-tongue t2"></span><span class="flame-tongue t3"></span></div>
+  <div id="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div id="music-notes" aria-hidden="true"><span>&#9834;</span><span>&#9835;</span><span>&#9834;</span></div>
+  <div id="lyric" class="lyric-card" hidden>&ldquo;Ginger first, then the broth sings &mdash; chili last, or the memory burns.&rdquo;</div>
+  <div id="recipe-card" class="recipe-card" hidden>
+    <h2>MAMA&rsquo;S RECIPE</h2>
+    <ol><li>Ginger in first</li><li>Broth till it sings</li><li>Chili &mdash; LAST</li></ol>
+  </div>
+  <div id="served-bowl" aria-hidden="true"><span class="bowl"></span><span class="bowl-steam"></span></div>
+
+  <!-- the three usable hotspots -->
+  <button id="hotspot-stove" class="hotspot" type="button" data-hotspot="stove">
+    <span class="hotspot-glow"></span><span class="hotspot-label">THE COLD STOVE</span>
+    <span class="hotspot-hint">click to light it</span>
+  </button>
+  <button id="hotspot-radio" class="hotspot" type="button" data-hotspot="radio">
+    <span class="hotspot-glow"></span><span class="hotspot-label">THE OLD RADIO</span>
+    <span class="hotspot-hint">click to listen</span>
+  </button>
+  <button id="hotspot-tin" class="hotspot" type="button" data-hotspot="tin">
+    <span class="hotspot-glow"></span><span class="hotspot-label">LOCKED RECIPE TIN</span>
+    <span class="hotspot-hint">needs the Brass Key</span>
+  </button>
+
+  <div id="dialogue" class="dialogue">
+    <span id="dialogue-speaker">DARMAN</span>
+    <p id="dialogue-line">&ldquo;One bowl. Like my wife used to make &mdash; or don&rsquo;t bother.&rdquo;</p>
+  </div>
+
+  <footer id="inventory-bar">
+    <div class="inv-label">PACK</div>
+    <button id="inv-key" class="inv-slot" type="button" data-item="key">
+      <span class="inv-num">1</span><span class="inv-icon" aria-hidden="true">&#128273;</span>
+      <span class="inv-name">BRASS KEY</span><span class="inv-count">&times;1</span>
+    </button>
+    <button id="inv-chili" class="inv-slot" type="button" data-item="chili">
+      <span class="inv-num">2</span><span class="inv-icon" aria-hidden="true">&#127798;</span>
+      <span class="inv-name">DRIED CHILI</span><span class="inv-count">&times;1</span>
+    </button>
+    <div id="objective" class="objective">OBJECTIVE &mdash; Light the stove. Darman is waiting.</div>
+  </footer>
+
+  <div id="end-card" hidden>
+    <h2 id="end-title">THAT&rsquo;S HOME.</h2>
+    <p id="end-text">Darman finishes the bowl, rain on the tin roof, and for a moment the stall is warm again.</p>
+    <button id="play-again" type="button">PLAY AGAIN</button>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script type="module" src="scripts/render.js"></script>
+</body>
+</html>

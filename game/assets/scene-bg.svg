@@ -1,0 +1,277 @@
+<!-- KEDAI HUJAN — painted scene background, hand-authored SVG (fallback art).
+     Created fresh in this session because Gemini image generation failed twice
+     (egress proxy timeout to generativelanguage.googleapis.com).
+     Rasterized to scene-bg.png (1280x800) for game/index.html.
+     Layout is matched to the DOM overlay positions in styles/main.css:
+     pot centre ~50%/60% (stove hotspot 43-57% x, 55-70% y),
+     Nara ~28% x (name tag 24%/33%), Darman ~78% x (name tag 74%/44%),
+     radio shelf left ~12% x, 40-54% y, recipe tin upper shelf ~14% x, 22-34% y,
+     lamp centre-top, wet street bottom (behind inventory strip + dialogue). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1428"/>
+      <stop offset="0.45" stop-color="#12233f"/>
+      <stop offset="0.8" stop-color="#1b3050"/>
+      <stop offset="1" stop-color="#101d33"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a3d22"/>
+      <stop offset="0.5" stop-color="#6e4a28"/>
+      <stop offset="1" stop-color="#4a3018"/>
+    </linearGradient>
+    <linearGradient id="counter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5f33"/>
+      <stop offset="0.25" stop-color="#7a4f27"/>
+      <stop offset="1" stop-color="#54341a"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c4a58"/>
+      <stop offset="1" stop-color="#232e3a"/>
+    </linearGradient>
+    <linearGradient id="street" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2c47"/>
+      <stop offset="1" stop-color="#0a1220"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#ffb02e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffb02e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmPool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffbe50" stop-opacity="0.5"/>
+      <stop offset="0.6" stop-color="#ff9a2e" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05080f" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="potMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4f57"/>
+      <stop offset="0.5" stop-color="#2e3238"/>
+      <stop offset="1" stop-color="#1c1f24"/>
+    </linearGradient>
+    <linearGradient id="soup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c96a2e"/>
+      <stop offset="1" stop-color="#8a3d14"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c23b2e"/>
+      <stop offset="1" stop-color="#8e2318"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d6b46"/>
+      <stop offset="1" stop-color="#37402a"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="soft2" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="soft3" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+
+  <!-- ===== night sky + distant rooftops ===== -->
+  <rect width="1280" height="800" fill="url(#sky)"/>
+  <g fill="#0b1526">
+    <path d="M0 120 L120 60 L240 130 L380 70 L520 140 L660 80 L820 140 L980 70 L1120 130 L1280 80 L1280 200 L0 200 Z"/>
+  </g>
+  <g fill="#0d1a30">
+    <rect x="90" y="90" width="10" height="60"/><rect x="430" y="80" width="10" height="60"/>
+    <rect x="880" y="85" width="10" height="55"/><rect x="1130" y="95" width="10" height="50"/>
+  </g>
+  <!-- a few lit windows far away -->
+  <g fill="#ffd98a" opacity="0.75">
+    <rect x="150" y="130" width="14" height="18"/><rect x="700" y="120" width="14" height="18"/>
+    <rect x="1030" y="125" width="14" height="18"/>
+  </g>
+
+  <!-- ===== wet street (bottom) ===== -->
+  <rect x="0" y="640" width="1280" height="160" fill="url(#street)"/>
+  <g opacity="0.5">
+    <ellipse cx="640" cy="700" rx="330" ry="26" fill="#ffb02e" opacity="0.28" filter="url(#soft2)"/>
+    <ellipse cx="1030" cy="720" rx="180" ry="18" fill="#7fa8e0" opacity="0.25" filter="url(#soft2)"/>
+    <ellipse cx="220" cy="715" rx="160" ry="16" fill="#ffb02e" opacity="0.18" filter="url(#soft2)"/>
+  </g>
+  <g stroke="#aecdf5" stroke-width="2" opacity="0.35">
+    <line x1="180" y1="660" x2="150" y2="790"/><line x1="420" y1="655" x2="395" y2="795"/>
+    <line x1="880" y1="655" x2="905" y2="795"/><line x1="1120" y1="660" x2="1150" y2="790"/>
+  </g>
+
+  <!-- ===== stall back wall + roof ===== -->
+  <rect x="300" y="150" width="680" height="500" fill="url(#wall)"/>
+  <g stroke="#3a2410" stroke-width="3" opacity="0.6">
+    <line x1="370" y1="150" x2="370" y2="650"/><line x1="440" y1="150" x2="440" y2="650"/>
+    <line x1="510" y1="150" x2="510" y2="650"/><line x1="580" y1="150" x2="580" y2="650"/>
+    <line x1="720" y1="150" x2="720" y2="650"/><line x1="790" y1="150" x2="790" y2="650"/>
+    <line x1="860" y1="150" x2="860" y2="650"/><line x1="930" y1="150" x2="930" y2="650"/>
+  </g>
+  <!-- zinc roof / awning -->
+  <polygon points="270,150 1010,150 960,96 320,96" fill="url(#roof)"/>
+  <g stroke="#1a232e" stroke-width="3" opacity="0.7">
+    <line x1="380" y1="100" x2="360" y2="150"/><line x1="500" y1="98" x2="490" y2="150"/>
+    <line x1="620" y1="96" x2="620" y2="150"/><line x1="740" y1="98" x2="750" y2="150"/>
+    <line x1="860" y1="100" x2="880" y2="150"/>
+  </g>
+  <rect x="312" y="150" width="16" height="500" fill="#3a2410"/>
+  <rect x="952" y="150" width="16" height="500" fill="#3a2410"/>
+
+  <!-- ===== right window, rain outside ===== -->
+  <g>
+    <rect x="1000" y="200" width="230" height="220" fill="#0e1c34" stroke="#3a2410" stroke-width="10"/>
+    <line x1="1115" y1="200" x2="1115" y2="420" stroke="#3a2410" stroke-width="8"/>
+    <line x1="1000" y1="310" x2="1230" y2="310" stroke="#3a2410" stroke-width="8"/>
+    <g stroke="#aecdf5" stroke-width="3" opacity="0.55">
+      <line x1="1030" y1="220" x2="1010" y2="300"/><line x1="1080" y1="230" x2="1060" y2="310"/>
+      <line x1="1150" y1="220" x2="1130" y2="300"/><line x1="1200" y1="230" x2="1180" y2="310"/>
+      <line x1="1050" y1="330" x2="1030" y2="410"/><line x1="1180" y1="330" x2="1160" y2="410"/>
+    </g>
+    <ellipse cx="1115" cy="310" rx="105" ry="95" fill="#7fa8e0" opacity="0.10" filter="url(#soft2)"/>
+  </g>
+
+  <!-- ===== left shelves: spice jars, radio, recipe tin ===== -->
+  <g>
+    <rect x="52" y="238" width="216" height="14" fill="#4a3018"/>
+    <rect x="52" y="418" width="216" height="14" fill="#4a3018"/>
+    <!-- spice jars, upper shelf -->
+    <g>
+      <rect x="70" y="196" width="30" height="42" rx="6" fill="#a8542e"/>
+      <rect x="108" y="200" width="30" height="38" rx="6" fill="#c98a2e"/>
+      <rect x="146" y="194" width="30" height="44" rx="6" fill="#7a4f27"/>
+      <rect x="70" y="190" width="30" height="10" rx="3" fill="#3a2410"/>
+      <rect x="108" y="194" width="30" height="10" rx="3" fill="#3a2410"/>
+      <rect x="146" y="188" width="30" height="10" rx="3" fill="#3a2410"/>
+    </g>
+    <!-- LOCKED RECIPE TIN on the upper shelf (hotspot zone ~8-20% x, 22-34% y) -->
+    <g>
+      <rect x="196" y="196" width="62" height="42" rx="6" fill="#8a8f96"/>
+      <rect x="196" y="196" width="62" height="12" rx="6" fill="#6a6f76"/>
+      <rect x="196" y="214" width="62" height="6" fill="#5a5f66" opacity="0.7"/>
+      <circle cx="227" cy="232" r="9" fill="#c98a2e" stroke="#7a3c00" stroke-width="2"/>
+      <circle cx="227" cy="232" r="3" fill="#3a2408"/>
+    </g>
+    <!-- THE OLD RADIO on the lower shelf (hotspot zone ~6-19% x, 40-54% y) -->
+    <g>
+      <rect x="80" y="330" width="150" height="88" rx="10" fill="#6e4a28" stroke="#3a2410" stroke-width="4"/>
+      <circle cx="125" cy="374" r="26" fill="#f3e2b3" stroke="#3a2410" stroke-width="3"/>
+      <line x1="125" y1="374" x2="143" y2="358" stroke="#c23b2e" stroke-width="3"/>
+      <g stroke="#3a2410" stroke-width="3" opacity="0.8">
+        <line x1="168" y1="352" x2="216" y2="352"/><line x1="168" y1="364" x2="216" y2="364"/>
+        <line x1="168" y1="376" x2="216" y2="376"/><line x1="168" y1="388" x2="216" y2="388"/>
+      </g>
+      <circle cx="100" cy="402" r="6" fill="#c98a2e"/><circle cx="126" cy="402" r="6" fill="#c98a2e"/>
+      <line x1="210" y1="330" x2="246" y2="286" stroke="#8a8f96" stroke-width="4"/>
+      <circle cx="248" cy="284" r="5" fill="#c98a2e"/>
+    </g>
+  </g>
+
+  <!-- ===== hanging lamp, centre-top ===== -->
+  <g>
+    <line x1="640" y1="60" x2="640" y2="118" stroke="#2a1c0c" stroke-width="5"/>
+    <circle cx="640" cy="180" r="230" fill="url(#lampGlow)" opacity="0.85"/>
+    <polygon points="612,118 668,118 682,152 598,152" fill="#2a1c0c"/>
+    <ellipse cx="640" cy="152" rx="34" ry="12" fill="#ffe9bd"/>
+    <circle cx="640" cy="162" r="16" fill="#fff3b0"/>
+  </g>
+
+  <!-- ===== NARA behind the cart (left-centre, ~28% x) ===== -->
+  <g>
+    <!-- body + red apron -->
+    <path d="M392 560 L388 430 Q388 368 432 356 Q476 368 472 430 L468 560 Z" fill="#2c2118"/>
+    <path d="M404 560 L402 440 Q402 400 432 396 Q462 400 460 440 L458 560 Z" fill="url(#scarf)"/>
+    <path d="M402 470 L460 470 L456 560 L406 560 Z" fill="#a82e22" opacity="0.9"/>
+    <!-- arm reaching to the pot with the ladle -->
+    <path d="M462 430 Q520 440 556 470" stroke="#e8b98a" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <circle cx="562" cy="474" r="12" fill="#8a8f96"/>
+    <line x1="562" y1="474" x2="578" y2="498" stroke="#8a8f96" stroke-width="6"/>
+    <!-- head + red headscarf -->
+    <circle cx="430" cy="318" r="36" fill="#e8b98a"/>
+    <path d="M392 322 Q386 262 430 258 Q474 262 468 322 Q468 292 430 288 Q392 292 392 322 Z" fill="url(#scarf)"/>
+    <path d="M398 300 Q430 276 462 300 L462 288 Q430 264 398 288 Z" fill="#a82e22"/>
+    <!-- face: shadowed, simple, readable by silhouette -->
+    <circle cx="416" cy="318" r="4" fill="#2a1c0c"/>
+    <circle cx="444" cy="318" r="4" fill="#2a1c0c"/>
+    <path d="M420 336 Q430 342 440 336" stroke="#7a3c00" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="430" cy="330" rx="20" ry="8" fill="#e8b98a" opacity="0.5" filter="url(#soft)"/>
+  </g>
+
+  <!-- ===== DARMAN seated, right (~78% x) ===== -->
+  <g>
+    <!-- bench + small table -->
+    <rect x="930" y="596" width="220" height="16" fill="#4a3018"/>
+    <rect x="946" y="612" width="14" height="48" fill="#3a2410"/>
+    <rect x="1120" y="612" width="14" height="48" fill="#3a2410"/>
+    <rect x="898" y="560" width="120" height="12" fill="#6e4a28"/>
+    <rect x="912" y="572" width="10" height="88" fill="#3a2410"/>
+    <rect x="994" y="572" width="10" height="88" fill="#3a2410"/>
+    <!-- empty bowl on the table -->
+    <path d="M930 548 Q958 548 958 560 Q958 574 930 574 Q902 574 902 560 Q902 548 930 548 Z" fill="#f5e9cf"/>
+    <ellipse cx="930" cy="550" rx="28" ry="8" fill="#c94f2e"/>
+    <!-- seated body, raincoat -->
+    <path d="M972 600 L968 470 Q968 400 1032 392 Q1096 400 1096 470 L1092 600 Z" fill="url(#coat)"/>
+    <path d="M968 470 Q1032 452 1096 470 L1092 600 L972 600 Z" fill="#2f3822" opacity="0.55"/>
+    <!-- arm resting toward the bowl -->
+    <path d="M982 480 Q940 520 916 552" stroke="#4a5538" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <!-- head + white beard + sailor cap -->
+    <circle cx="1032" cy="352" r="38" fill="#d9a878"/>
+    <path d="M994 352 Q996 396 1032 402 Q1068 396 1070 352 Q1068 372 1032 376 Q996 372 994 352 Z" fill="#f2ede2"/>
+    <path d="M1006 340 Q1032 330 1058 340" stroke="#5a4632" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="1018" cy="348" r="4" fill="#2a1c0c"/>
+    <circle cx="1046" cy="348" r="4" fill="#2a1c0c"/>
+    <path d="M996 318 Q1032 296 1068 318 L1068 306 Q1032 286 996 306 Z" fill="#37402a"/>
+    <ellipse cx="1032" cy="306" rx="38" ry="10" fill="#2f3822"/>
+  </g>
+
+  <!-- ===== the big steaming pot, centre (hero object) ===== -->
+  <g>
+    <!-- steam wisps above the pot -->
+    <g fill="#ffffff" opacity="0.35" filter="url(#soft2)">
+      <ellipse cx="600" cy="392" rx="26" ry="52"/>
+      <ellipse cx="648" cy="372" rx="30" ry="62"/>
+      <ellipse cx="692" cy="396" rx="24" ry="48"/>
+    </g>
+    <!-- pot body -->
+    <path d="M556 452 L724 452 L712 560 Q706 596 640 596 Q574 596 568 560 Z" fill="url(#potMetal)"/>
+    <ellipse cx="640" cy="452" rx="86" ry="20" fill="#1c1f24"/>
+    <ellipse cx="640" cy="450" rx="72" ry="14" fill="url(#soup)"/>
+    <ellipse cx="640" cy="448" rx="46" ry="8" fill="#e08a3e" opacity="0.8"/>
+    <!-- handles + rim light -->
+    <path d="M556 470 Q528 470 528 492 Q528 512 556 510" stroke="#3a3e45" stroke-width="10" fill="none"/>
+    <path d="M724 470 Q752 470 752 492 Q752 512 724 510" stroke="#3a3e45" stroke-width="10" fill="none"/>
+    <path d="M560 470 Q640 492 720 470" stroke="#ffd98a" stroke-width="3" fill="none" opacity="0.5"/>
+    <!-- stove base under the pot -->
+    <rect x="576" y="596" width="128" height="26" rx="6" fill="#23262b"/>
+    <rect x="592" y="622" width="96" height="12" rx="4" fill="#1a1d21"/>
+  </g>
+
+  <!-- ===== counter front ===== -->
+  <g>
+    <rect x="300" y="622" width="680" height="118" fill="url(#counter)"/>
+    <rect x="300" y="622" width="680" height="14" fill="#a87a45"/>
+    <g stroke="#3a2410" stroke-width="3" opacity="0.55">
+      <line x1="380" y1="636" x2="380" y2="740"/><line x1="470" y1="636" x2="470" y2="740"/>
+      <line x1="560" y1="636" x2="560" y2="740"/><line x1="720" y1="636" x2="720" y2="740"/>
+      <line x1="810" y1="636" x2="810" y2="740"/><line x1="900" y1="636" x2="900" y2="740"/>
+    </g>
+    <!-- hanging menu board on the counter front -->
+    <rect x="592" y="668" width="96" height="52" rx="6" fill="#2c2118" stroke="#c98a2e" stroke-width="2"/>
+    <text x="640" y="690" font-family="Georgia, serif" font-size="15" fill="#ffd98a" text-anchor="middle">SOP NARA</text>
+    <text x="640" y="710" font-family="Georgia, serif" font-size="12" fill="#f5e9cf" text-anchor="middle">sejak 1968</text>
+  </g>
+
+  <!-- ===== warm pool of light + rain streaks + vignette ===== -->
+  <ellipse cx="640" cy="430" rx="520" ry="330" fill="url(#warmPool)"/>
+  <g stroke="#aecdf5" stroke-width="2.5" opacity="0.16">
+    <line x1="60" y1="0" x2="-10" y2="220"/><line x1="240" y1="0" x2="170" y2="220"/>
+    <line x1="420" y1="0" x2="350" y2="220"/><line x1="600" y1="0" x2="530" y2="220"/>
+    <line x1="780" y1="0" x2="710" y2="220"/><line x1="960" y1="0" x2="890" y2="220"/>
+    <line x1="1140" y1="0" x2="1070" y2="220"/><line x1="1260" y1="0" x2="1190" y2="220"/>
+    <line x1="150" y1="300" x2="80" y2="520"/><line x1="500" y1="300" x2="430" y2="520"/>
+    <line x1="1050" y1="300" x2="980" y2="520"/><line x1="1220" y1="300" x2="1150" y2="520"/>
+  </g>
+  <rect width="1280" height="800" fill="url(#vignette)"/>
+</svg>
